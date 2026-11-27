@@ -17,9 +17,8 @@ tenis de ejemplo antiguos (es_ejemplo = 1) y los 7 productos agrupados
 por modelo de la versión anterior, para que el catálogo sea solo por
 colorway.
 
-NOTA: las tallas del Air Jordan Retro 4 y 5 NO estaban publicadas en
-Instagram; se pusieron 25-29 (igual que el Jordan 13) como suposición.
-Diego debe confirmarlas o corregirlas.
+Tallas del Air Jordan Retro 4 y 5: 25-30, confirmadas por Diego el
+2026-11-26 (no estaban publicadas en Instagram).
 
 Para agregar, editar o eliminar tenis se usa el panel de administración
 (/admin).
@@ -36,17 +35,17 @@ SUFIJO = (" Sobre pedido. Precio fijo $1,500 + envío. Aparta con 50% de"
 # (marca, modelo, descripción, precio MXN, tallas MX, color del mosaico)
 # Un producto por colorway. Modelo = modelo base + colorway.
 REALES = [
-    # 1. Jordan Air Jordan Retro 4 y 5 (tallas supuestas 25-29, ver NOTA)
+    # 1. Jordan Air Jordan Retro 4 y 5 (tallas 25-30, confirmadas por Diego)
     ("Jordan", "Air Jordan Retro 4 y 5 - Air Jordan 4 Negro/Rojo",
-     "Air Jordan 4 Negro/Rojo." + SUFIJO, 1500, "25,26,27,28,29", "#dc2626"),
+     "Air Jordan 4 Negro/Rojo." + SUFIJO, 1500, "25,26,27,28,29,30", "#dc2626"),
     ("Jordan", "Air Jordan Retro 4 y 5 - Air Jordan 4 Blanco/Negro/Rojo",
-     "Air Jordan 4 Blanco/Negro/Rojo." + SUFIJO, 1500, "25,26,27,28,29", "#dc2626"),
+     "Air Jordan 4 Blanco/Negro/Rojo." + SUFIJO, 1500, "25,26,27,28,29,30", "#dc2626"),
     ("Jordan", "Air Jordan Retro 4 y 5 - Air Jordan 4 Blanco/Rojo",
-     "Air Jordan 4 Blanco/Rojo." + SUFIJO, 1500, "25,26,27,28,29", "#dc2626"),
+     "Air Jordan 4 Blanco/Rojo." + SUFIJO, 1500, "25,26,27,28,29,30", "#dc2626"),
     ("Jordan", "Air Jordan Retro 4 y 5 - Air Jordan 4 Gris Gamuza",
-     "Air Jordan 4 Gris Gamuza." + SUFIJO, 1500, "25,26,27,28,29", "#dc2626"),
+     "Air Jordan 4 Gris Gamuza." + SUFIJO, 1500, "25,26,27,28,29,30", "#dc2626"),
     ("Jordan", "Air Jordan Retro 4 y 5 - Air Jordan 5 Blanco/Gris/Azul",
-     "Air Jordan 5 Blanco/Gris/Azul." + SUFIJO, 1500, "25,26,27,28,29", "#dc2626"),
+     "Air Jordan 5 Blanco/Gris/Azul." + SUFIJO, 1500, "25,26,27,28,29,30", "#dc2626"),
     # 2. New Balance ABZORB 2000 (unisex, 23-29)
     ("New Balance", "ABZORB 2000 - Plata/Gris Metálico",
      "Plata/Gris Metálico. Unisex." + SUFIJO, 1500, "23,24,25,26,27,28,29", "#6b7280"),
