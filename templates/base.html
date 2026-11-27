@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Tienda de Tenis por Pedido{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="{{ url_for('catalogo') }}">👟 Tenis por Pedido</a>
+    <nav>
+      <a href="{{ url_for('catalogo') }}">Catálogo</a>
+      <a href="{{ url_for('consulta') }}">Consultar pedido</a>
+      <a href="{{ url_for('admin_panel') }}">Admin</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensaje in mensajes %}
+        <p class="flash {{ categoria }}">{{ mensaje }}</p>
+      {% endfor %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>Tienda de tenis por pedido — proyecto de Diego Rodriguez Zamora.
+    Los pedidos se confirman con el proveedor antes de pagar.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}{{ tenis.marca }} {{ tenis.modelo }} — Tenis por Pedido{% endblock %}
+{% block contenido %}
+{% if es_ejemplo %}
+<p class="aviso">⚠️ Catálogo de ejemplo: este modelo y su precio son de demostración.</p>
+{% endif %}
+
+<div class="detalle">
+  <div class="foto grande" style="background: linear-gradient(135deg, {{ tenis.color }}, #111827);">
+    <span class="iniciales">{{ tenis.marca[:2] | upper }}</span>
+  </div>
+  <div>
+    <p class="marca">{{ tenis.marca }}</p>
+    <h1>{{ tenis.modelo }}</h1>
+    <p class="precio grande">{{ tenis.precio | mxn }} MXN</p>
+    <p>{{ tenis.descripcion }}</p>
+    <p><strong>Tallas MX disponibles:</strong></p>
+    <p class="chips">
+      {% for t in tallas %}<span class="chip">{{ t }}</span>{% endfor %}
+    </p>
+    <a class="btn" href="{{ url_for('pedir', tenis_id=tenis.id) }}">Pedir este modelo</a>
+    <p><a href="{{ url_for('catalogo') }}">← Volver al catálogo</a></p>
+  </div>
+</div>
+{% endblock %}

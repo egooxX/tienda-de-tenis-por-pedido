@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block titulo %}Catálogo — Tenis por Pedido{% endblock %}
+{% block contenido %}
+<h1>Catálogo</h1>
+<p class="sub">Elige tu modelo y tu talla. Todo es por pedido: confirmamos
+disponibilidad y precio con nuestro proveedor antes de que pagues.</p>
+
+{% if es_ejemplo %}
+<p class="aviso">⚠️ Catálogo de ejemplo: estos tenis, modelos y precios son de
+demostración y se reemplazan desde el panel de administración.</p>
+{% endif %}
+
+<form class="filtros" method="get" action="{{ url_for('catalogo') }}">
+  <input type="search" name="q" placeholder="Buscar modelo o marca…"
+         value="{{ busqueda }}">
+  <select name="marca">
+    <option value="">Todas las marcas</option>
+    {% for m in marcas %}
+      <option value="{{ m }}" {% if m == marca %}selected{% endif %}>{{ m }}</option>
+    {% endfor %}
+  </select>
+  <select name="orden">
+    <option value="">Ordenar</option>
+    <option value="precio_asc" {% if orden == 'precio_asc' %}selected{% endif %}>Precio: menor a mayor</option>
+    <option value="precio_desc" {% if orden == 'precio_desc' %}selected{% endif %}>Precio: mayor a menor</option>
+  </select>
+  <button type="submit">Buscar</button>
+</form>
+
+{% if tenis %}
+<div class="grid">
+  {% for t in tenis %}
+  <article class="tarjeta">
+    <a href="{{ url_for('detalle_tenis', tenis_id=t.id) }}">
+      <div class="foto" style="background: linear-gradient(135deg, {{ t.color }}, #111827);">
+        <span class="iniciales">{{ t.marca[:2] | upper }}</span>
+      </div>
+    </a>
+    <div class="cuerpo">
+      <p class="marca">{{ t.marca }}</p>
+      <h2><a href="{{ url_for('detalle_tenis', tenis_id=t.id) }}">{{ t.modelo }}</a></h2>
+      <p class="precio">{{ t.precio | mxn }} MXN</p>
+      <p class="tallas">Tallas MX: {{ t.tallas | replace(',', ', ') }}</p>
+      <a class="btn" href="{{ url_for('pedir', tenis_id=t.id) }}">Pedir este modelo</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p>No encontramos tenis con esos filtros. Prueba con otra búsqueda.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Consultar pedido — Tenis por Pedido{% endblock %}
+{% block contenido %}
+<h1>Consultar mi pedido</h1>
+<p class="sub">Escribe el folio que te dimos al pedir (ej. PED-2026-001).</p>
+
+<form class="form" method="post">
+  <label>Folio
+    <input type="text" name="folio" required maxlength="20" placeholder="PED-2026-001">
+  </label>
+  <button class="btn" type="submit">Consultar</button>
+</form>
+
+{% if pedido %}
+<h2>Pedido {{ pedido.folio }}</h2>
+<table class="tabla">
+  <tr><th>Modelo</th><td>{{ pedido.marca }} {{ pedido.modelo }}</td></tr>
+  <tr><th>Talla MX</th><td>{{ pedido.talla }}</td></tr>
+  <tr><th>Total</th><td>{{ pedido.total | mxn }} MXN</td></tr>
+  <tr><th>Estado</th><td><span class="estado {{ pedido.estado }}">{{ pedido.estado }}</span></td></tr>
+  <tr><th>Fecha del pedido</th><td>{{ pedido.created_at | fecha }}</td></tr>
+</table>
+<p class="nota">Estados: pendiente → confirmado → pagado → entregado.
+Si tu pedido dice "pendiente", Diego aún está confirmando disponibilidad
+con su proveedor.</p>
+{% endif %}
+{% endblock %}

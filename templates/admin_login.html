@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar al panel — Tenis por Pedido{% endblock %}
+{% block contenido %}
+<h1>Panel de administración</h1>
+<form class="form" method="post">
+  <label>Contraseña
+    <input type="password" name="password" required autocomplete="current-password">
+  </label>
+  <button class="btn" type="submit">Entrar</button>
+</form>
+<p class="nota">La contraseña se configura con la variable de entorno
+ADMIN_PASSWORD. En desarrollo, por defecto es "admin123" (ver README.md).</p>
+{% endblock %}

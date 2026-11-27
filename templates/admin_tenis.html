@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}{% if tenis %}Editar tenis{% else %}Agregar tenis{% endif %} — Tenis por Pedido{% endblock %}
+{% block contenido %}
+<h1>{% if tenis %}Editar tenis{% else %}Agregar tenis al catálogo{% endif %}</h1>
+
+<form class="form" method="post">
+  <label>Marca
+    <input type="text" name="marca" required maxlength="40"
+           value="{{ tenis.marca if tenis else '' }}" placeholder="Ej. Nike">
+  </label>
+  <label>Modelo
+    <input type="text" name="modelo" required maxlength="80"
+           value="{{ tenis.modelo if tenis else '' }}" placeholder="Ej. Air Max SC">
+  </label>
+  <label>Descripción
+    <textarea name="descripcion" rows="3" maxlength="400">{{ tenis.descripcion if tenis else '' }}</textarea>
+  </label>
+  <label>Precio (MXN)
+    <input type="number" name="precio" required min="0" step="0.01"
+           value="{{ tenis.precio if tenis else '' }}" placeholder="1899">
+  </label>
+  <label>Tallas MX disponibles (separadas por coma, de 25 a 30)
+    <input type="text" name="tallas" required maxlength="40"
+           value="{{ tenis.tallas if tenis else '25,26,27,28,29,30' }}">
+  </label>
+  <label>Color del mosaico
+    <input type="color" name="color" value="{{ tenis.color if tenis else '#3b82f6' }}">
+  </label>
+  <label class="check">
+    <input type="checkbox" name="activo" {% if not tenis or tenis.activo %}checked{% endif %}>
+    Visible en el catálogo
+  </label>
+  <button class="btn" type="submit">Guardar</button>
+</form>
+<p><a href="{{ url_for('admin_panel') }}">← Volver al panel</a></p>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block titulo %}Panel de administración — Tenis por Pedido{% endblock %}
+{% block contenido %}
+<h1>Panel de administración</h1>
+<p><a href="{{ url_for('admin_salir') }}">Salir del panel</a></p>
+
+<section class="resumen">
+  <div class="caja"><strong>{{ total_pedidos }}</strong><span>pedidos</span></div>
+  <div class="caja"><strong>{{ ventas | mxn }}</strong><span>ventas (pagados + entregados)</span></div>
+  {% for estado, n in por_estado.items() %}
+    <div class="caja"><strong>{{ n }}</strong><span>{{ estado }}</span></div>
+  {% endfor %}
+</section>
+
+<h2>Pedidos</h2>
+{% if pedidos %}
+<table class="tabla">
+  <tr><th>Folio</th><th>Modelo</th><th>Talla</th><th>Cliente</th><th>Contacto</th><th>Total</th><th>Estado</th><th>Cambiar a</th></tr>
+  {% for p in pedidos %}
+  <tr>
+    <td>{{ p.folio }}</td>
+    <td>{{ p.marca }} {{ p.modelo }}</td>
+    <td>{{ p.talla }}</td>
+    <td>{{ p.cliente_nombre }}</td>
+    <td>{{ p.cliente_contacto }}</td>
+    <td>{{ p.total | mxn }}</td>
+    <td><span class="estado {{ p.estado }}">{{ p.estado }}</span></td>
+    <td>
+      <form method="post" action="{{ url_for('cambiar_estado', pedido_id=p.id) }}">
+        <select name="estado">
+          {% for e in estados %}
+            <option value="{{ e }}" {% if e == p.estado %}selected{% endif %}>{{ e }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Cambiar</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Todavía no hay pedidos.</p>
+{% endif %}
+
+<h2>Catálogo</h2>
+<p><a class="btn" href="{{ url_for('nuevo_tenis') }}">+ Agregar tenis</a></p>
+{% if tenis %}
+<table class="tabla">
+  <tr><th>Marca</th><th>Modelo</th><th>Precio</th><th>Tallas</th><th>Activo</th><th>Ejemplo</th><th>Acciones</th></tr>
+  {% for t in tenis %}
+  <tr>
+    <td>{{ t.marca }}</td>
+    <td>{{ t.modelo }}</td>
+    <td>{{ t.precio | mxn }}</td>
+    <td>{{ t.tallas }}</td>
+    <td>{{ 'sí' if t.activo else 'no' }}</td>
+    <td>{{ 'sí' if t.es_ejemplo else 'no' }}</td>
+    <td>
+      <a href="{{ url_for('editar_tenis', tenis_id=t.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('eliminar_tenis', tenis_id=t.id) }}" style="display:inline"
+            onsubmit="return confirm('¿Eliminar {{ t.marca }} {{ t.modelo }} del catálogo?');">
+        <button type="submit" class="peligro">Eliminar</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>El catálogo está vacío.</p>
+{% endif %}
+{% endblock %}

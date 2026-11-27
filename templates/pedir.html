@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titulo %}Pedir {{ tenis.marca }} {{ tenis.modelo }}{% endblock %}
+{% block contenido %}
+<h1>Pedir por encargo</h1>
+<div class="detalle">
+  <div class="foto" style="background: linear-gradient(135deg, {{ tenis.color }}, #111827);">
+    <span class="iniciales">{{ tenis.marca[:2] | upper }}</span>
+  </div>
+  <div>
+    <p class="marca">{{ tenis.marca }}</p>
+    <h2>{{ tenis.modelo }}</h2>
+    <p class="precio grande">{{ tenis.precio | mxn }} MXN</p>
+    <p>{{ tenis.descripcion }}</p>
+  </div>
+</div>
+
+<form class="form" method="post">
+  <label>Tu talla (MX)
+    <select name="talla" required>
+      <option value="">Elige tu talla</option>
+      {% for t in tallas %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Tu nombre
+    <input type="text" name="nombre" required maxlength="80" placeholder="Ej. Juan Pérez">
+  </label>
+  <label>Tu contacto (Instagram o WhatsApp)
+    <input type="text" name="contacto" required maxlength="120" placeholder="Ej. @juanperez o 351 123 4567">
+  </label>
+  <label>Comentarios (opcional)
+    <textarea name="comentarios" rows="3" maxlength="300"
+              placeholder="Color preferido, fecha en que lo necesitas, etc."></textarea>
+  </label>
+  <button class="btn" type="submit">Enviar mi pedido</button>
+</form>
+
+<p class="nota">Al enviar tu pedido, Diego confirma disponibilidad y precio con
+su proveedor y te contacta por el medio que dejaste. No pagas nada todavía.</p>
+{% endblock %}

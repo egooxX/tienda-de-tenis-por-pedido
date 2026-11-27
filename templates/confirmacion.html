@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Pedido {{ pedido.folio }} — Tenis por Pedido{% endblock %}
+{% block contenido %}
+<h1>¡Pedido registrado! 🎉</h1>
+<p class="sub">Tu folio es:</p>
+<p class="folio">{{ pedido.folio }}</p>
+<p>Guárdalo: con ese folio puedes consultar el estado de tu pedido en
+<a href="{{ url_for('consulta') }}">Consultar pedido</a>.</p>
+
+<table class="tabla">
+  <tr><th>Modelo</th><td>{{ pedido.marca }} {{ pedido.modelo }}</td></tr>
+  <tr><th>Talla MX</th><td>{{ pedido.talla }}</td></tr>
+  <tr><th>Precio</th><td>{{ pedido.total | mxn }} MXN</td></tr>
+  <tr><th>Nombre</th><td>{{ pedido.cliente_nombre }}</td></tr>
+  <tr><th>Contacto</th><td>{{ pedido.cliente_contacto }}</td></tr>
+  <tr><th>Estado</th><td><span class="estado {{ pedido.estado }}">{{ pedido.estado }}</span></td></tr>
+  <tr><th>Fecha</th><td>{{ pedido.created_at | fecha }}</td></tr>
+</table>
+
+<p class="nota">Diego confirmará disponibilidad y precio con su proveedor y te
+contactará por el medio que dejaste. El pago se acuerda contigo, no se cobra
+en esta página.</p>
+<p><a class="btn" href="{{ url_for('catalogo') }}">Seguir viendo el catálogo</a></p>
+{% endblock %}
