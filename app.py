@@ -16,7 +16,7 @@ Qué hace:
 Uso:
     python -m venv .venv
     .venv/bin/pip install -r requirements.txt
-    .venv/bin/python seed.py       # (opcional) carga el catálogo de ejemplo
+    .venv/bin/python seed.py       # (opcional) carga el catálogo real de @dsz_snkr
     .venv/bin/python app.py        # abre http://127.0.0.1:5000
 
 La contraseña del panel de administración se configura con la variable de
