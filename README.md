@@ -40,6 +40,21 @@ Pruebas:
 .venv/bin/python -m pytest tests/ -v
 ```
 
+## Despliegue (Render, plan gratis)
+
+El repo incluye `render.yaml` (Blueprint) y `gunicorn` en
+`requirements.txt`. Para publicarla:
+
+1. En https://dashboard.render.com: New -> Web Service -> Build and deploy
+   from a Git repository -> `egooxX/tienda-de-tenis-por-pedido` (o "New from
+   Blueprint" con `render.yaml`).
+2. Antes del primer despliegue, define la variable de entorno
+   `ADMIN_PASSWORD` con una clave fuerte (Environment -> Add Environment
+   Variable). `SECRET_KEY` se genera sola.
+3. El `buildCommand` corre `seed.py`, así que la tienda en vivo arranca
+   con los 34 productos reales a $1,500. `seed.py` no borra pedidos.
+4. El arranque es `gunicorn app:app --bind 0.0.0.0:$PORT`.
+
 ## Contraseña del panel de administración
 
 Se configura con la variable de entorno `ADMIN_PASSWORD`. Por defecto es
