@@ -89,7 +89,7 @@ REALES = [
     # 5. UGG Tazz Platform (22-26). Solo 2 colorways: la 3a foto es un
     # detalle del beige con costura vino, no un colorway distinto.
     ("UGG", "Tazz Platform - Beige",
-     "Beige." + SUFIJO, 1500, "22,22.5,23,23.5,24,24.5,25,25.5,26", "#f59e0b"),
+     "Beige con costura vino." + SUFIJO, 1500, "22,22.5,23,23.5,24,24.5,25,25.5,26", "#f59e0b"),
     ("UGG", "Tazz Platform - Taupe/Grisáceo",
      "Taupe/Grisáceo." + SUFIJO, 1500, "22,22.5,23,23.5,24,24.5,25,25.5,26", "#f59e0b"),
     # 6. Jordan Air Jordan 13 (25-29)
